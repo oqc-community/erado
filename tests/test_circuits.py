@@ -2,6 +2,7 @@
 
 import pytest
 import qiskit
+import qiskit.circuit.library
 import qiskit_aer
 
 from erado import circuits
@@ -34,6 +35,13 @@ def test_qft_linear(qft_circuit: qiskit.QuantumCircuit, n: int):
 def test_pad_idling_return_type(qft_circuit: qiskit.QuantumCircuit):
     """Test that :func:`erado.circuits.pad_idling` returns a :class:`qiskit.circuit.QuantumCircuit`."""
     circuit_idling = circuits.pad_idling(qft_circuit)
+    assert isinstance(circuit_idling, qiskit.QuantumCircuit)
+
+
+@pytest.mark.parametrize("n", [3])
+def test_pad_idling_return_type_custom_idle_gate(qft_circuit: qiskit.QuantumCircuit):
+    """Test that :func:`erado.circuits.pad_idling` also works with a custom `idle_gate` not already in the circuit."""
+    circuit_idling = circuits.pad_idling(qft_circuit, idle_gate=qiskit.circuit.library.XGate)
     assert isinstance(circuit_idling, qiskit.QuantumCircuit)
 
 
