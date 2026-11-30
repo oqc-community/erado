@@ -144,7 +144,7 @@ def pad_idling(
             target=target,
         ),
         scheduling.PadDynamicalDecoupling(
-            idle_sequence,
+            dd_sequences=idle_sequence,
             target=target,
             skip_reset_qubits=False,
             sequence_min_length_ratios=[sequence_min_length_ratio]*len(idle_sequence),  # type: ignore # Parameter incorrectly hinted as int(s)

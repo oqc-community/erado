@@ -463,7 +463,7 @@ requires-dist = [
     { name = "qiskit", specifier = ">=2.2.1" },
     { name = "qiskit-aer", marker = "sys_platform != 'linux'", specifier = ">=0.17.2" },
     { name = "qiskit-aer-gpu-cu11", marker = "sys_platform == 'linux'", specifier = ">=0.17.2" },
-    { name = "qiskit-ibm-runtime", specifier = ">=0.51.0" },
+    { name = "qiskit-ibm-runtime", specifier = ">=0.47.0" },
     { name = "scipy", specifier = ">=1.16.2" },
 ]
 
